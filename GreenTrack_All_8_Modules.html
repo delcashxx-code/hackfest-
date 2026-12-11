@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenTrack | Sustainable Business Tracker</title>
+<style>
+:root{--bg:#f3f7f4;--panel:hsl(0, 0%, 100%);--ink:#172b22;--muted:#718078;--green:#168653;--mint:#e7f5ec;--line:#e5ece7;--dark:#102b20;--orange:#f2a541;--red:#d85b55;--shadow:0 12px 35px rgba(22,55,37,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:650}.primary{background:var(--green);color:white}.secondary{background:var(--mint);color:var(--green)}.danger{background:#fff0ef;color:#b83c36}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--dark)}.hero{padding:8vw;color:white;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 20% 20%,#2b9861 0,transparent 35%),linear-gradient(140deg,#0d3021,#174b32)}.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.02;margin:18px 0}.hero p{max-width:520px;color:#c9dfd2;font-size:17px;line-height:1.7}.leaf{font-size:42px}.auth-side{display:grid;place-items:center;padding:25px}.auth-card{background:white;border-radius:24px;padding:34px;width:min(440px,100%);box-shadow:var(--shadow)}.auth-card h2{margin:0 0 6px}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:650;color:#52635a}.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fbfdfb;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.auth-switch{margin-top:18px;text-align:center;font-size:14px}.link{color:var(--green);font-weight:700;cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#102b20;color:white;padding:26px 17px;display:flex;flex-direction:column;z-index:5}.brand{font-size:21px;font-weight:800;padding:5px 12px 28px}.brand span{color:#77d69c}.navbtn{background:transparent;color:#bfd1c5;text-align:left;width:100%;margin:4px 0;padding:13px 14px;border-radius:11px}.navbtn.active,.navbtn:hover{background:#1d4933;color:white}.side-bottom{margin-top:auto;padding:12px;color:#b7cabe;font-size:12px}.main{margin-left:245px;padding:28px 34px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:15px}.topbar h1{font-size:27px;margin:0}.user-pill{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:13px}.page{display:none}.page.active{display:block}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.stat-label{font-size:13px;color:var(--muted)}.stat-value{font-size:29px;font-weight:800;margin:12px 0 5px;letter-spacing:-.7px}.stat-foot{font-size:12px;color:var(--green)}.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}.section-title h3{margin:0;font-size:17px}.chart{height:230px;width:100%;display:block}.bar-list{display:grid;gap:13px;margin-top:14px}.bar-row{display:grid;grid-template-columns:100px 1fr 65px;gap:10px;align-items:center;font-size:12px}.track{height:9px;background:#edf3ef;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#168653,#7bcf9a);border-radius:20px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.form-card{max-width:900px}.result{background:var(--mint);border:1px solid #cce8d5;border-radius:14px;padding:17px;margin:15px 0}.result strong{font-size:27px;color:var(--green)}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:650}.notice{padding:13px 15px;background:#fff8e9;border:1px solid #f5e4bd;color:#77591e;border-radius:12px;font-size:12px;line-height:1.6;margin:15px 0}.profile-grid{max-width:760px}.tag{display:inline-block;padding:5px 9px;background:var(--mint);color:var(--green);border-radius:20px;font-size:11px;font-weight:700}.empty{text-align:center;color:var(--muted);padding:24px}.mobile-head{display:none}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.sidebar{width:205px}.main{margin-left:205px;padding:22px}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.auth-wrap{grid-template-columns:1fr}.hero{display:none}.auth-side{min-height:100vh}.sidebar{position:static;width:auto;height:auto;padding:10px;display:flex;flex-direction:row;align-items:center;overflow:auto}.brand{padding:8px 12px;white-space:nowrap}.navbtn{width:auto;white-space:nowrap;padding:10px}.side-bottom{display:none}.app{display:flex;flex-direction:column}.main{margin:0;padding:17px}.topbar h1{font-size:22px}.stats{gap:10px}.card{padding:15px}.stat-value{font-size:23px}.form-grid,.three{grid-template-columns:1fr}.bar-row{grid-template-columns:80px 1fr 55px}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="authView" class="auth-wrap">
+  <section class="hero"><div class="leaf">🌱</div><div class="tag" style="width:max-content;background:#285c40;color:#d7f7e2">SUSTAINABLE BUSINESS PLATFORM</div><h1>Make your business<br><span style="color:#7fe0a4">greener.</span></h1><p>Track energy, water, fuel and carbon emissions in one simple dashboard. Understand your footprint and take practical steps toward a more sustainable business.</p><p class="small">GreenTrack • Sustainable Business & Carbon Footprint Tracker</p></section>
+  <section class="auth-side"><div class="auth-card">
+    <div style="font-size:28px;margin-bottom:12px">🌿 <b>GreenTrack</b></div>
+    <div id="loginForm">
+      <h2>Welcome back</h2><p class="muted" style="margin-top:5px">Sign in to your business account.</p>
+      <div class="field"><label>Email address</label><input id="loginEmail" type="email" placeholder="name@business.com"></div>
+      <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter password"></div>
+      <button class="primary" style="width:100%;margin-top:8px" onclick="login()">Login</button>
+      <div class="auth-switch">New to GreenTrack? <span class="link" onclick="showRegister()">Create account</span></div>
+      <p class="small muted" style="text-align:center;margin-top:20px">Demo: create your own account using Register.</p>
+    </div>
+    <div id="registerForm" class="hidden">
+      <h2>Create business account</h2><p class="muted" style="margin-top:5px">Register to start tracking sustainability.</p>
+      <div class="field"><label>Business name</label><input id="regBusiness" placeholder="Green Business Pvt Ltd"></div>
+      <div class="field"><label>Owner name</label><input id="regOwner" placeholder="Your name"></div>
+      <div class="field"><label>Email address</label><input id="regEmail" type="email" placeholder="name@business.com"></div>
+      <div class="field"><label>Phone number</label><input id="regPhone" type="tel" placeholder="10-digit phone number"></div>
+      <div class="field"><label>Password (minimum 8 characters)</label><input id="regPassword" type="password" placeholder="Create a password"></div>
+      <button class="primary" style="width:100%;margin-top:8px" onclick="register()">Create account</button>
+      <div class="auth-switch">Already registered? <span class="link" onclick="showLogin()">Login</span></div>
+    </div>
+  </div></section>
+</div>
+
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">🌿 Green<span>Track</span></div>
+    <button class="navbtn active" data-page="dashboard" onclick="navigate('dashboard',this)">▦ &nbsp; Dashboard</button>
+    <button class="navbtn" data-page="calculator" onclick="navigate('calculator',this)">♧ &nbsp; Carbon Calculator</button>
+    <button class="navbtn" data-page="records" onclick="navigate('records',this)">▤ &nbsp; Emission Records</button>
+    <button class="navbtn" data-page="energy" onclick="navigate('energy',this)">⚡ &nbsp; Energy Management</button>
+    <button class="navbtn" data-page="water" onclick="navigate('water',this)">💧 &nbsp; Water Management</button>
+    <button class="navbtn" data-page="waste" onclick="navigate('waste',this)">♻ &nbsp; Waste Management</button>
+    <button class="navbtn" data-page="recommendations" onclick="navigate('recommendations',this)">🌱 &nbsp; Green Tips</button>
+    <button class="navbtn" data-page="reports" onclick="navigate('reports',this)">📊 &nbsp; Reports</button>
+    <button class="navbtn" data-page="profile" onclick="navigate('profile',this)">⚙ &nbsp; Business Profile</button>
+    <div class="side-bottom">Sustainability starts with measurement.<br><br>© 2026 GreenTrack</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="muted small">SUSTAINABLE BUSINESS TRACKER</div><h1 id="pageTitle">Business Dashboard</h1></div><div class="user-pill">● <span id="welcomeName">Business</span> &nbsp; <button class="secondary" style="padding:6px 10px;font-size:11px" onclick="logout()">Logout</button></div></header>
+
+    <section id="dashboard" class="page active">
+      <div class="grid stats">
+        <div class="card"><div class="stat-label">Total CO₂ Emissions</div><div class="stat-value" id="statCo2">0.00 kg</div><div class="stat-foot">Estimated carbon footprint</div></div>
+        <div class="card"><div class="stat-label">Energy Consumption</div><div class="stat-value" id="statEnergy">0 kWh</div><div class="stat-foot">Electricity recorded</div></div>
+        <div class="card"><div class="stat-label">Water Usage</div><div class="stat-value" id="statWater">0 L</div><div class="stat-foot">Water recorded</div></div>
+        <div class="card"><div class="stat-label">Fuel Consumption</div><div class="stat-value" id="statFuel">0 L</div><div class="stat-foot">Fuel recorded (litres)</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="section-title" style="margin-top:0"><h3>Monthly CO₂ performance</h3><span class="tag">kg CO₂e</span></div><svg id="monthlyChart" class="chart" viewBox="0 0 600 230" role="img" aria-label="Monthly emissions chart"></svg></div>
+        <div class="card"><div class="section-title" style="margin-top:0"><h3>Emission by category</h3></div><div id="categoryBars" class="bar-list"><div class="empty">Add calculator records to view category breakdown.</div></div></div>
+      </div>
+      <div class="section-title"><h3>Recent activity</h3><button class="secondary" onclick="navigate('calculator')">+ Add data</button></div>
+      <div class="card" style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>Category</th><th>Activity</th><th>CO₂e</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">No records yet. Add your first calculation.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="calculator" class="page">
+      <div class="card form-card">
+        <h3 style="margin-top:0">Carbon Footprint Calculator</h3><p class="muted small">Enter your business activity. The estimated CO₂e is calculated automatically.</p>
+        <div class="field"><label>Activity category</label><select id="category" onchange="updateInputs()"><option value="Electricity">Electricity</option><option value="Transportation">Transportation</option><option value="Fuel">Fuel</option><option value="Waste">Waste</option><option value="Business Activity">Business-related activity</option></select></div>
+        <div id="dynamicFields" class="form-grid"></div>
+        <div class="field"><label>Record date</label><input type="date" id="recordDate"></div>
+        <div class="result"><div class="small" style="color:#47745a">ESTIMATED EMISSIONS</div><strong id="previewCo2">0.00 kg CO₂e</strong><div class="small muted" id="formulaText">Enter activity details to calculate.</div></div>
+        <button class="primary" onclick="saveRecord()">Save calculation</button>
+        <button class="secondary" onclick="resetCalculator()">Clear</button>
+        <div class="notice"><b>Important:</b> This project uses illustrative emission factors for demonstration, not certified reporting. The electricity factor 0.71 kg CO₂/kWh is the example provided in your project notes. Other factors are simplified demo estimates and should be replaced with official, location- and year-specific factors before real business reporting.</div>
+      </div>
+    </section>
+
+    <section id="records" class="page">
+      <div class="section-title" style="margin-top:0"><h3>All emission records</h3><button class="secondary" onclick="exportCSV()">Export CSV</button></div>
+      <div class="card" style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>Category</th><th>Activity details</th><th>CO₂e</th><th>Action</th></tr></thead><tbody id="allRows"><tr><td colspan="5" class="empty">No saved records.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="energy" class="page">
+      <div class="card form-card"><h3>⚡ Energy Management</h3><p class="muted">Record electricity usage and monitor energy consumption.</p>
+        <div class="form-grid">
+          <div class="field"><label>Record date</label><input id="energyDate" type="date"></div>
+          <div class="field"><label>Energy source</label><select id="energySource"><option>Grid electricity</option><option>Solar</option><option>Generator</option><option>Other</option></select></div>
+          <div class="field"><label>Consumption (kWh)</label><input id="energyAmount" type="number" min="0.01" step="any" placeholder="e.g. 250"></div>
+          <div class="field"><label>Notes</label><input id="energyNotes" placeholder="Optional"></div>
+        </div><button class="primary" onclick="saveResource('energy')">Save energy record</button>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Energy records</h3><div style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>Source</th><th>kWh</th><th>Notes</th><th></th></tr></thead><tbody id="energyRows"></tbody></table></div></div>
+    </section>
+    <section id="water" class="page">
+      <div class="card form-card"><h3>💧 Water Management</h3><p class="muted">Track water use and identify saving opportunities.</p>
+        <div class="form-grid">
+          <div class="field"><label>Record date</label><input id="waterDate" type="date"></div>
+          <div class="field"><label>Water source</label><select id="waterSource"><option>Municipal supply</option><option>Borewell</option><option>Rainwater harvesting</option><option>Recycled water</option><option>Other</option></select></div>
+          <div class="field"><label>Water used (litres)</label><input id="waterAmount" type="number" min="0.01" step="any" placeholder="e.g. 1200"></div>
+          <div class="field"><label>Notes</label><input id="waterNotes" placeholder="Optional"></div>
+        </div><button class="primary" onclick="saveResource('water')">Save water record</button>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Water records</h3><div style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>Source</th><th>Litres</th><th>Notes</th><th></th></tr></thead><tbody id="waterRows"></tbody></table></div></div>
+    </section>
+    <section id="waste" class="page">
+      <div class="card form-card"><h3>♻ Waste Management</h3><p class="muted">Log waste generated and track recycling or disposal.</p>
+        <div class="form-grid">
+          <div class="field"><label>Record date</label><input id="wasteDate" type="date"></div>
+          <div class="field"><label>Waste type</label><select id="wasteType"><option>Paper</option><option>Plastic</option><option>Food waste</option><option>Metal</option><option>E-waste</option><option>Mixed waste</option></select></div>
+          <div class="field"><label>Quantity (kg)</label><input id="wasteAmount" type="number" min="0.01" step="any" placeholder="e.g. 15"></div>
+          <div class="field"><label>Management method</label><select id="wasteMethod"><option>Recycled</option><option>Composted</option><option>Reuse</option><option>Landfill</option><option>Authorized collection</option></select></div>
+        </div><button class="primary" onclick="saveResource('waste')">Save waste record</button>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Waste records</h3><div style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>Type</th><th>kg</th><th>Method</th><th></th></tr></thead><tbody id="wasteRows"></tbody></table></div></div>
+    </section>
+    <section id="recommendations" class="page">
+      <div class="grid three">
+        <div class="card"><div style="font-size:30px">☀️</div><h3>Use renewable energy</h3><p class="muted">Explore rooftop solar and renewable electricity options where practical.</p></div>
+        <div class="card"><div style="font-size:30px">💡</div><h3>Improve energy efficiency</h3><p class="muted">Switch off idle equipment, use LED lighting and maintain machines regularly.</p></div>
+        <div class="card"><div style="font-size:30px">🚰</div><h3>Save water</h3><p class="muted">Repair leaks, install efficient taps and reuse suitable process water.</p></div>
+        <div class="card"><div style="font-size:30px">♻️</div><h3>Reduce waste</h3><p class="muted">Separate waste, recycle materials and avoid unnecessary packaging.</p></div>
+        <div class="card"><div style="font-size:30px">🚲</div><h3>Greener transport</h3><p class="muted">Plan deliveries, combine trips and encourage lower-emission travel.</p></div>
+        <div class="card"><div style="font-size:30px">📈</div><h3>Measure every month</h3><p class="muted">Review your records monthly and set realistic reduction targets.</p></div>
+      </div>
+      <div class="notice">These are general sustainability suggestions. Choose actions suitable for your business and local requirements.</div>
+    </section>
+    <section id="reports" class="page">
+      <div class="grid stats">
+        <div class="card"><div class="stat-label">Total energy</div><div class="stat-value" id="reportEnergy">0 kWh</div></div>
+        <div class="card"><div class="stat-label">Total water</div><div class="stat-value" id="reportWater">0 L</div></div>
+        <div class="card"><div class="stat-label">Waste generated</div><div class="stat-value" id="reportWaste">0 kg</div></div>
+        <div class="card"><div class="stat-label">Waste recycled / reused / composted</div><div class="stat-value" id="reportRecycled">0 kg</div></div>
+      </div>
+      <div class="card"><h3>Business sustainability report</h3><p class="muted">Summary of records saved for this business account.</p><div id="reportSummary" class="bar-list"></div><button class="primary" style="margin-top:18px" onclick="exportFullReport()">Download full CSV report</button></div>
+    </section>
+    <section id="profile" class="page">
+      <div class="card profile-grid"><h3 style="margin-top:0">Business profile management</h3><p class="muted small">View and update your registered business details.</p>
+        <div class="form-grid">
+          <div class="field"><label>Business name</label><input id="profileBusiness"></div>
+          <div class="field"><label>Owner name</label><input id="profileOwner"></div>
+          <div class="field"><label>Email</label><input id="profileEmail" disabled></div>
+          <div class="field"><label>Phone</label><input id="profilePhone"></div>
+          <div class="field"><label>Business address</label><input id="profileAddress" placeholder="Business address"></div>
+          <div class="field"><label>GST number (optional)</label><input id="profileGst" placeholder="GSTIN"></div>
+        </div>
+        <div class="field"><label>Access role</label><input id="profileRole" disabled></div>
+        <button class="primary" onclick="saveProfile()">Save profile</button>
+      </div>
+      <div class="notice" style="max-width:760px">Role-based access demonstration: the account owner is registered as <b>Owner / Admin</b>. A production version should enforce Owner, Manager and Staff permissions on the server, not only in the browser.</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const DB_USERS='greentrack_users_v1', DB_RECORDS='greentrack_records_v1', DB_SESSION='greentrack_session_v1';
+let currentUser=null, currentEstimate=0, currentDetails='';
+const factors={electricity:0.71,transport:{Bike:0.10,Car:0.18,Truck:0.80,Bus:0.08,Train:0.04,Flight:0.25},fuel:{Petrol:2.31,Diesel:2.68,LPG:3.00,CNG:2.75},waste:{Plastic:2.50,Paper:1.20,'Food waste':0.50,'E-waste':2.00,Mixed:1.00},business:{'Business travel':0.12,'Employee commute':0.10,Paper:1.20,Packaging:1.50,'Cloud / data usage':0.06}};
+function users(){return JSON.parse(localStorage.getItem(DB_USERS)||'[]')}
+function records(){return JSON.parse(localStorage.getItem(DB_RECORDS)||'[]')}
+function saveUsers(v){localStorage.setItem(DB_USERS,JSON.stringify(v))}
+function saveRecords(v){localStorage.setItem(DB_RECORDS,JSON.stringify(v))}
+async function hashPassword(password,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function showRegister(){document.getElementById('loginForm').classList.add('hidden');document.getElementById('registerForm').classList.remove('hidden')}
+function showLogin(){document.getElementById('registerForm').classList.add('hidden');document.getElementById('loginForm').classList.remove('hidden')}
+async function register(){
+ const business=document.getElementById('regBusiness').value.trim(),owner=document.getElementById('regOwner').value.trim(),email=document.getElementById('regEmail').value.trim().toLowerCase(),phone=document.getElementById('regPhone').value.trim(),password=document.getElementById('regPassword').value;
+ if(!business||!owner||!email||!password){alert('Please fill business name, owner name, email and password.');return}
+ if(password.length<8){alert('Password must contain at least 8 characters.');return}
+ if(users().some(u=>u.email===email)){alert('This email is already registered. Please login.');return}
+ const salt=crypto.getRandomValues(new Uint8Array(16));const saltHex=[...salt].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const user={id:crypto.randomUUID(),business,owner,email,phone,address:'',gst:'',role:'Owner / Admin',salt:saltHex,passwordHash:await hashPassword(password,saltHex)};
+ saveUsers([...users(),user]);currentUser=user;localStorage.setItem(DB_SESSION,user.id);openApp();alert('Registration successful!');
+}
+async function login(){
+ const email=document.getElementById('loginEmail').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value;
+ const user=users().find(u=>u.email===email);if(!user){alert('Account not found. Please register first.');return}
+ const hash=await hashPassword(password,user.salt);if(hash!==user.passwordHash){alert('Incorrect email or password.');return}
+ currentUser=user;localStorage.setItem(DB_SESSION,user.id);openApp();
+}
+function logout(){localStorage.removeItem(DB_SESSION);currentUser=null;document.getElementById('appView').classList.add('hidden');document.getElementById('authView').classList.remove('hidden');showLogin()}
+function openApp(){document.getElementById('authView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');document.getElementById('welcomeName').textContent=currentUser.business;loadProfile();renderDashboard();['energy','water','waste'].forEach(renderResources);navigate('dashboard')}
+function navigate(page,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=({dashboard:'Business Dashboard',calculator:'Carbon Footprint Calculator',records:'Emission Records',profile:'Business Profile',energy:'Energy Management',water:'Water Management',waste:'Waste Management',recommendations:'Sustainability Recommendations',reports:'Reports & Analytics'})[page];if(page==='records')renderRecords();if(['energy','water','waste'].includes(page))renderResources(page);if(page==='reports')renderReports()}
+function loadProfile(){for(const [id,key] of [['profileBusiness','business'],['profileOwner','owner'],['profileEmail','email'],['profilePhone','phone'],['profileAddress','address'],['profileGst','gst'],['profileRole','role']])document.getElementById(id).value=currentUser[key]||''}
+function saveProfile(){const u={...currentUser,business:profileBusiness.value.trim(),owner:profileOwner.value.trim(),phone:profilePhone.value.trim(),address:profileAddress.value.trim(),gst:profileGst.value.trim()};if(!u.business||!u.owner){alert('Business and owner names are required.');return}currentUser=u;saveUsers(users().map(x=>x.id===u.id?u:x));document.getElementById('welcomeName').textContent=u.business;alert('Business profile updated.')}
+function updateInputs(){
+ const c=document.getElementById('category').value,box=document.getElementById('dynamicFields');
+ let fields='';
+ if(c==='Electricity')fields=`<div class="field"><label>Electricity used (kWh / units)</label><input id="amount" type="number" min="0" step="any" placeholder="e.g. 850" oninput="calculate()"></div>`;
+ if(c==='Transportation')fields=`<div class="field"><label>Vehicle type</label><select id="kind" onchange="calculate()"><option>Bike</option><option>Car</option><option>Truck</option><option>Bus</option><option>Train</option><option>Flight</option></select></div><div class="field"><label>Distance travelled (km)</label><input id="amount" type="number" min="0" step="any" placeholder="e.g. 120" oninput="calculate()"></div>`;
+ if(c==='Fuel')fields=`<div class="field"><label>Fuel type</label><select id="kind" onchange="calculate()"><option>Petrol</option><option>Diesel</option><option>LPG</option><option>CNG</option></select></div><div class="field"><label>Fuel used (litres or kg for gas)</label><input id="amount" type="number" min="0" step="any" placeholder="e.g. 35" oninput="calculate()"></div>`;
+ if(c==='Waste')fields=`<div class="field"><label>Waste type</label><select id="kind" onchange="calculate()"><option>Plastic</option><option>Paper</option><option>Food waste</option><option>E-waste</option><option>Mixed</option></select></div><div class="field"><label>Waste generated (kg)</label><input id="amount" type="number" min="0" step="any" placeholder="e.g. 20" oninput="calculate()"></div><div class="field"><label>Disposal method</label><select id="disposal" onchange="calculate()"><option>Landfill</option><option>Incineration</option><option>Recycled</option></select></div>`;
+ if(c==='Business Activity')fields=`<div class="field"><label>Activity type</label><select id="kind" onchange="calculate()"><option>Business travel</option><option>Employee commute</option><option>Paper</option><option>Packaging</option><option>Cloud / data usage</option></select></div><div class="field"><label>Activity quantity (km / kg / usage units)</label><input id="amount" type="number" min="0" step="any" placeholder="e.g. 50" oninput="calculate()"></div>`;
+ box.innerHTML=fields;calculate();
+}
+function calculate(){
+ const c=document.getElementById('category').value,amount=Math.max(0,Number(document.getElementById('amount')?.value||0)),kind=document.getElementById('kind')?.value||'',disposal=document.getElementById('disposal')?.value||'Landfill';
+ let factor=0,unit='unit';
+ if(c==='Electricity'){factor=factors.electricity;unit='kWh'}
+ if(c==='Transportation'){factor=factors.transport[kind]||0;unit='km'}
+ if(c==='Fuel'){factor=factors.fuel[kind]||0;unit=kind==='LPG'||kind==='CNG'?'kg':'litre'}
+ if(c==='Waste'){factor=factors.waste[kind]||0;unit='kg';if(disposal==='Recycled')factor*=0.25;else if(disposal==='Incineration')factor*=1.15}
+ if(c==='Business Activity'){factor=factors.business[kind]||0;unit='activity units'}
+ currentEstimate=amount*factor;currentDetails=`${kind?kind+' · ':''}${amount} ${unit}${c==='Waste'?' · '+disposal:''}`;
+ document.getElementById('previewCo2').textContent=currentEstimate.toFixed(2)+' kg CO₂e';
+ document.getElementById('formulaText').textContent=`${amount} × ${factor} kg CO₂e per ${unit} = ${currentEstimate.toFixed(2)} kg CO₂e`;
+}
+function saveRecord(){
+ const amount=Number(document.getElementById('amount')?.value||0);if(!amount||amount<0){alert('Enter a quantity greater than zero.');return}
+ const c=document.getElementById('category').value,date=document.getElementById('recordDate').value||new Date().toISOString().slice(0,10);
+ const r={id:crypto.randomUUID(),userId:currentUser.id,date,category:c,details:currentDetails,amount,co2:currentEstimate,month:date.slice(0,7)};
+ saveRecords([...records(),r]);alert('Calculation saved successfully.');resetCalculator();renderDashboard();
+}
+function resetCalculator(){document.getElementById('amount')?.value&&(document.getElementById('amount').value='');document.getElementById('recordDate').value=new Date().toISOString().slice(0,10);calculate()}
+function myRecords(){return records().filter(r=>r.userId===currentUser.id)}
+function renderDashboard(){
+ const rs=myRecords(),res=myResources(),sum=(fn)=>rs.reduce((a,r)=>a+fn(r),0),co2=sum(r=>r.co2),energy=res.filter(x=>x.type==='energy').reduce((a,x)=>a+x.amount,0)+sum(r=>r.category==='Electricity'?r.amount:0),water=res.filter(x=>x.type==='water').reduce((a,x)=>a+x.amount,0),fuel=sum(r=>r.category==='Fuel'?r.amount:0);
+ document.getElementById('statCo2').textContent=co2.toFixed(2)+' kg';document.getElementById('statEnergy').textContent=energy.toFixed(1)+' kWh';document.getElementById('statWater').textContent=water.toFixed(0)+' L';document.getElementById('statFuel').textContent=fuel.toFixed(1)+' L';
+ const cats=['Electricity','Transportation','Fuel','Waste','Business Activity'],vals=cats.map(c=>sum(r=>r.category===c?r.co2:0)),max=Math.max(...vals,1);
+ document.getElementById('categoryBars').innerHTML=cats.map((c,i)=>`<div class="bar-row"><span>${c}</span><div class="track"><div class="fill" style="width:${vals[i]/max*100}%"></div></div><b>${vals[i].toFixed(1)}</b></div>`).join('');
+ const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const key=d.toISOString().slice(0,7);months.push({key,label:d.toLocaleString('en',{month:'short'}),value:sum(r=>r.month===key?r.co2:0)})}
+ drawChart(months);
+ const recent=[...rs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);document.getElementById('recentRows').innerHTML=recent.length?recent.map(r=>`<tr><td>${r.date}</td><td>${r.category}</td><td>${r.details}</td><td><b>${r.co2.toFixed(2)} kg</b></td></tr>`).join(''):'<tr><td colspan="4" class="empty">No records yet. Add your first calculation.</td></tr>';
+}
+function drawChart(data){const svg=document.getElementById('monthlyChart'),max=Math.max(...data.map(x=>x.value),10);let out='';for(let i=0;i<4;i++){let y=25+i*52;out+=`<line x1="48" y1="${y}" x2="580" y2="${y}" stroke="#e8efea" stroke-dasharray="4 5"/>`}data.forEach((d,i)=>{let h=d.value/max*155,x=70+i*87,y=190-h;out+=`<rect x="${x}" y="${y}" width="42" height="${Math.max(h,2)}" rx="7" fill="#36a56d"/><text x="${x+21}" y="215" font-size="12" text-anchor="middle" fill="#718078">${d.label}</text><text x="${x+21}" y="${Math.max(y-7,14)}" font-size="10" text-anchor="middle" fill="#52635a">${d.value.toFixed(0)}</text>`});svg.innerHTML=out}
+function renderRecords(){const rs=[...myRecords()].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('allRows').innerHTML=rs.length?rs.map(r=>`<tr><td>${r.date}</td><td>${r.category}</td><td>${r.details}</td><td><b>${r.co2.toFixed(2)} kg</b></td><td><button class="danger" style="padding:6px 9px" onclick="deleteRecord('${r.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No saved records.</td></tr>'}
+function deleteRecord(id){if(!confirm('Delete this record?'))return;saveRecords(records().filter(r=>r.id!==id));renderRecords();renderDashboard()}
+function exportCSV(){const rs=myRecords();if(!rs.length){alert('No records to export.');return}const lines=[['Date','Category','Activity','CO2e (kg)'],...rs.map(r=>[r.date,r.category,r.details,r.co2.toFixed(2)])];const csv=lines.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='greentrack-emission-records.csv';a.click();URL.revokeObjectURL(a.href)}
+
+const RESOURCE_KEY='greentrack_resources_v1';
+function allResources(){return JSON.parse(localStorage.getItem(RESOURCE_KEY)||'[]')}
+function myResources(type){return allResources().filter(x=>x.userId===currentUser.id&&(!type||x.type===type))}
+function saveResource(type){
+ const date=document.getElementById(type+'Date').value||new Date().toISOString().slice(0,10);
+ const amount=Number(document.getElementById(type+'Amount').value);
+ if(!Number.isFinite(amount)||amount<=0){alert('Please enter a quantity greater than zero.');return}
+ let item={id:crypto.randomUUID(),userId:currentUser.id,type,date,amount};
+ if(type==='energy'){item.source=document.getElementById('energySource').value;item.notes=document.getElementById('energyNotes').value.trim()}
+ if(type==='water'){item.source=document.getElementById('waterSource').value;item.notes=document.getElementById('waterNotes').value.trim()}
+ if(type==='waste'){item.wasteType=document.getElementById('wasteType').value;item.method=document.getElementById('wasteMethod').value}
+ localStorage.setItem(RESOURCE_KEY,JSON.stringify([...allResources(),item]));
+ document.getElementById(type+'Amount').value='';
+ if(type==='energy')document.getElementById('energyNotes').value='';
+ if(type==='water')document.getElementById('waterNotes').value='';
+ renderResources(type);renderDashboard();alert('Record saved successfully.');
+}
+function renderResources(type){
+ const rows=myResources(type).sort((a,b)=>b.date.localeCompare(a.date)),body=document.getElementById(type+'Rows');
+ if(!body)return;
+ body.innerHTML=rows.length?rows.map(r=>`<tr><td>${r.date}</td><td>${type==='energy'||type==='water'?r.source:r.wasteType}</td><td>${r.amount.toLocaleString()}</td><td>${type==='waste'?r.method:(r.notes||'—')}</td><td><button class="danger" style="padding:6px 9px" onclick="deleteResource('${r.id}','${type}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No records added yet.</td></tr>';
+}
+function deleteResource(id,type){if(!confirm('Delete this record?'))return;localStorage.setItem(RESOURCE_KEY,JSON.stringify(allResources().filter(x=>x.id!==id)));renderResources(type);renderDashboard();if(document.getElementById('reports').classList.contains('active'))renderReports()}
+function renderReports(){
+ const e=myResources('energy').reduce((s,x)=>s+x.amount,0),w=myResources('water').reduce((s,x)=>s+x.amount,0),ws=myResources('waste'),total=ws.reduce((s,x)=>s+x.amount,0),recycled=ws.filter(x=>['Recycled','Composted','Reuse'].includes(x.method)).reduce((s,x)=>s+x.amount,0),emissions=myRecords().reduce((s,x)=>s+x.co2,0);
+ document.getElementById('reportEnergy').textContent=e.toFixed(1)+' kWh';document.getElementById('reportWater').textContent=w.toFixed(1)+' L';document.getElementById('reportWaste').textContent=total.toFixed(1)+' kg';document.getElementById('reportRecycled').textContent=recycled.toFixed(1)+' kg';
+ document.getElementById('reportSummary').innerHTML=`<div class="bar-row"><span>CO₂ emissions</span><b>${emissions.toFixed(2)} kg CO₂e</b></div><div class="bar-row"><span>Energy</span><b>${e.toFixed(1)} kWh</b></div><div class="bar-row"><span>Water</span><b>${w.toFixed(1)} litres</b></div><div class="bar-row"><span>Waste</span><b>${total.toFixed(1)} kg</b></div><div class="bar-row"><span>Recycled / reused / composted</span><b>${recycled.toFixed(1)} kg</b></div>`;
+}
+function exportFullReport(){
+ const rows=[['Record type','Date','Category / source','Quantity','Unit','Details'],...myRecords().map(r=>['Carbon',r.date,r.category,r.amount,'activity units',r.details+'; '+r.co2.toFixed(2)+' kg CO2e']),...myResources().map(r=>[r.type,r.date,r.source||r.wasteType,r.amount,r.type==='energy'?'kWh':r.type==='water'?'litres':'kg',r.notes||r.method||''])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='greentrack-full-sustainability-report.csv';a.click();URL.revokeObjectURL(url);
+}
+
+['recordDate','energyDate','waterDate','wasteDate'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=new Date().toISOString().slice(0,10)});updateInputs();
+const session=localStorage.getItem(DB_SESSION);if(session){const u=users().find(x=>x.id===session);if(u){currentUser=u;openApp()}else localStorage.removeItem(DB_SESSION)}
+</script>
+</body>
+</html>
